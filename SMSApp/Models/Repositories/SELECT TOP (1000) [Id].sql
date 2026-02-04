@@ -1,0 +1,8 @@
+SELECT TOP (1000) [Id]
+      ,[CourseID]
+      ,[StudentRollNumber]
+      ,[CourseName]
+      ,[Status]
+      ,[Marks]
+      ,[Grade]
+  FROM [SMSDB].[dbo].[StudentCourse]

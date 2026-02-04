@@ -1,0 +1,9 @@
+@model List<SMSApp.Models.CourseInfo>
+
+@foreach (var c in Model)
+{
+    <tr>
+        <td>@c.CourseName</td>
+        <td>@c.TeacherName</td>
+    </tr>
+}

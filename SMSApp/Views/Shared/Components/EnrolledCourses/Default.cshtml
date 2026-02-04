@@ -1,0 +1,18 @@
+@model List<SMSApp.Models.CourseInfo>
+<table class="table table-dark table-striped">
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Teacher Name</th>
+        </tr>
+    </thead>
+    <tbody id="enrolled-courses-body">
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CourseName</td>
+                <td>@c.TeacherName</td>
+            </tr>
+        }
+    </tbody>
+</table>

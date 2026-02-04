@@ -1,0 +1,17 @@
+publish
+Marks.csv
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+Logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+appsettings.Development.json
+appsettings.Local.json
+secrets.json

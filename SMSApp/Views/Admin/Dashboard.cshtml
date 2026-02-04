@@ -1,0 +1,140 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = null; 
+}
+<title>@ViewData["Title"]</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+    $.get('/Admin/StudentsByDepartment')
+        .done(function (data) {
+            new Chart(document.getElementById('deptChart'), {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(data),
+                    datasets: [{
+                        data: Object.values(data),
+                        backgroundColor: '#28a745'
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        })
+        .fail(function (err) {
+            console.error("Failed to load department data", err);
+        });
+</script>
+<style>
+body {
+    background-color: #000;
+    color: #fff;
+}
+
+.navbar {
+    background-color: #1a1a1a !important;
+}
+
+.card {
+    background-color: #2c2c2c;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    transition: transform 0.2s ease;
+}
+
+.btn-green {
+    background-color: #28a745;
+    color: #fff;
+    border: none;
+}
+
+.btn-green:hover {
+    background-color: #218838;
+}
+
+.text-muted {
+    color: #ccc !important;
+}
+canvas {
+    background-color: #1a1a1a;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#">Admin Dashboard</a>
+
+            <div class="d-flex">
+                <a href="/Admin/UploadMarks" class="btn btn-green me-2">Upload Marks</a>
+                <a href="/Admin/AssignCourse" class="btn btn-green me-2">Assign Courses</a>
+                <a href="/Identity/Account/Login" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+        <h3>Welcome, Admin!</h3>
+        <p class="text-muted">Manage students and their course enrollments below:</p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5>Add Student</h5>
+                    <p>Register a new student to the system.</p>
+                    <a href="~/Admin/AddStudent" class="btn btn-green w-100">Add Student</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5>Update Student</h5>
+                    <p>Modify details of existing students.</p>
+                    <a href="~/Admin/UpdateStudent" class="btn btn-green w-100">Update</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card p-4 text-center">
+                    <h5>Delete Student</h5>
+                    <p>Remove student records.</p>
+                    <a href="~/Admin/DeleteStudent" class="btn btn-danger w-100">Delete</a>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h5 class="text-center mb-3">Students per Department</h5>
+                    <canvas id="deptChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+</body>
